@@ -1,4 +1,5 @@
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (): Promise<unknown> => {
   const config = useRuntimeConfig()
-  return await $fetch(`${config.apiBaseUrl}/api/v1/pokemon`)
+  const url = `${config.apiBaseUrl}/api/v1/pokemon`
+  return await $fetch(url as string)
 })
