@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "usage": "Usage Rankings",
+    "teams": "Team Analysis",
+    "builder": "Team Builder"
+  },
+  "common": {
+    "search": "Search Pokémon...",
+    "season": "Season",
+    "language": "Language",
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "pokemon": {
+    "rank": "Rank",
+    "name": "Name",
+    "usageRate": "Usage Rate",
+    "item": "Item",
+    "ability": "Ability",
+    "moves": "Moves",
+    "teammates": "Teammates",
+    "baseStats": "Base Stats",
+    "type": "Type",
+    "hp": "HP",
+    "attack": "Attack",
+    "defense": "Defense",
+    "spAttack": "Sp. Atk",
+    "spDefense": "Sp. Def",
+    "speed": "Speed"
+  },
+  "teams": {
+    "popular": "Popular Teams",
+    "dualCore": "Dual Core Pairs",
+    "export": "Export",
+    "import": "Import",
+    "save": "Save",
+    "load": "Load",
+    "coverage": "Type Coverage Analysis"
+  }
+}

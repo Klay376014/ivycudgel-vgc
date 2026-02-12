@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "usage": "使用率ランキング",
+    "teams": "チーム分析",
+    "builder": "チームビルダー"
+  },
+  "common": {
+    "search": "ポケモンを検索...",
+    "season": "シーズン",
+    "language": "言語",
+    "theme": "テーマ",
+    "dark": "ダーク",
+    "light": "ライト",
+    "system": "システム"
+  },
+  "pokemon": {
+    "rank": "順位",
+    "name": "名前",
+    "usageRate": "使用率",
+    "item": "持ち物",
+    "ability": "特性",
+    "moves": "技",
+    "teammates": "パートナー",
+    "baseStats": "種族値",
+    "type": "タイプ",
+    "hp": "HP",
+    "attack": "こうげき",
+    "defense": "ぼうぎょ",
+    "spAttack": "とくこう",
+    "spDefense": "とくぼう",
+    "speed": "すばやさ"
+  },
+  "teams": {
+    "popular": "人気チーム",
+    "dualCore": "デュアルコア",
+    "export": "エクスポート",
+    "import": "インポート",
+    "save": "保存",
+    "load": "読み込み",
+    "coverage": "タイプ相性分析"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "dashboard": "儀表板",
+    "usage": "使用率排行",
+    "teams": "隊伍分析",
+    "builder": "隊伍建構器"
+  },
+  "common": {
+    "search": "搜尋寶可夢...",
+    "season": "賽季",
+    "language": "語言",
+    "theme": "主題",
+    "dark": "深色",
+    "light": "亮色",
+    "system": "系統"
+  },
+  "pokemon": {
+    "rank": "排名",
+    "name": "名稱",
+    "usageRate": "使用率",
+    "item": "道具",
+    "ability": "特性",
+    "moves": "招式",
+    "teammates": "隊友",
+    "baseStats": "種族值",
+    "type": "屬性",
+    "hp": "HP",
+    "attack": "攻擊",
+    "defense": "防禦",
+    "spAttack": "特攻",
+    "spDefense": "特防",
+    "speed": "速度"
+  },
+  "teams": {
+    "popular": "熱門組合",
+    "dualCore": "雙核心搭配",
+    "export": "匯出",
+    "import": "匯入",
+    "save": "儲存",
+    "load": "載入",
+    "coverage": "屬性覆蓋分析"
+  }
+}
