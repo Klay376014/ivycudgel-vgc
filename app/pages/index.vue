@@ -8,16 +8,16 @@ const season = useState('season', () => 'reg-h')
 
 // Mock top 10 usage data
 const topPokemon = [
-  { species_id: 445, name: { 'zh-TW': '烈咬陸鯊', en: 'Garchomp', ja: 'ガブリアス' }, usage_rate: 35.2, sprite_url: '' },
-  { species_id: 658, name: { 'zh-TW': '甲賀忍蛙', en: 'Greninja', ja: 'ゲッコウガ' }, usage_rate: 28.4, sprite_url: '' },
-  { species_id: 373, name: { 'zh-TW': '暴飛龍', en: 'Salamence', ja: 'ボーマンダ' }, usage_rate: 22.1, sprite_url: '' },
-  { species_id: 248, name: { 'zh-TW': '班基拉斯', en: 'Tyranitar', ja: 'バンギラス' }, usage_rate: 19.8, sprite_url: '' },
-  { species_id: 887, name: { 'zh-TW': '多龍巴魯托', en: 'Dragapult', ja: 'ドラパルト' }, usage_rate: 18.3, sprite_url: '' },
-  { species_id: 131, name: { 'zh-TW': '拉普拉斯', en: 'Lapras', ja: 'ラプラス' }, usage_rate: 16.7, sprite_url: '' },
-  { species_id: 778, name: { 'zh-TW': '謎擬Q', en: 'Mimikyu', ja: 'ミミッキュ' }, usage_rate: 15.2, sprite_url: '' },
-  { species_id: 812, name: { 'zh-TW': '轟擂金剛猩', en: 'Rillaboom', ja: 'ゴリランダー' }, usage_rate: 14.1, sprite_url: '' },
-  { species_id: 894, name: { 'zh-TW': '雷吉艾勒奇', en: 'Regieleki', ja: 'レジエレキ' }, usage_rate: 13.5, sprite_url: '' },
-  { species_id: 639, name: { 'zh-TW': '勾帕路翁', en: 'Terrakion', ja: 'テラキオン' }, usage_rate: 12.8, sprite_url: '' },
+  { species_id: 445, name: { 'zh-Hant': '烈咬陸鯊', en: 'Garchomp', ja: 'ガブリアス' }, usage_rate: 35.2, sprite_url: '' },
+  { species_id: 658, name: { 'zh-Hant': '甲賀忍蛙', en: 'Greninja', ja: 'ゲッコウガ' }, usage_rate: 28.4, sprite_url: '' },
+  { species_id: 373, name: { 'zh-Hant': '暴飛龍', en: 'Salamence', ja: 'ボーマンダ' }, usage_rate: 22.1, sprite_url: '' },
+  { species_id: 248, name: { 'zh-Hant': '班基拉斯', en: 'Tyranitar', ja: 'バンギラス' }, usage_rate: 19.8, sprite_url: '' },
+  { species_id: 887, name: { 'zh-Hant': '多龍巴魯托', en: 'Dragapult', ja: 'ドラパルト' }, usage_rate: 18.3, sprite_url: '' },
+  { species_id: 131, name: { 'zh-Hant': '拉普拉斯', en: 'Lapras', ja: 'ラプラス' }, usage_rate: 16.7, sprite_url: '' },
+  { species_id: 778, name: { 'zh-Hant': '謎擬Q', en: 'Mimikyu', ja: 'ミミッキュ' }, usage_rate: 15.2, sprite_url: '' },
+  { species_id: 812, name: { 'zh-Hant': '轟擂金剛猩', en: 'Rillaboom', ja: 'ゴリランダー' }, usage_rate: 14.1, sprite_url: '' },
+  { species_id: 894, name: { 'zh-Hant': '雷吉艾勒奇', en: 'Regieleki', ja: 'レジエレキ' }, usage_rate: 13.5, sprite_url: '' },
+  { species_id: 639, name: { 'zh-Hant': '勾帕路翁', en: 'Terrakion', ja: 'テラキオン' }, usage_rate: 12.8, sprite_url: '' },
 ]
 
 const { locale } = useI18n()

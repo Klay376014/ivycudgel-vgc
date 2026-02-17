@@ -31,7 +31,7 @@ export interface PokemonForm {
 }
 
 export interface LocalizedName {
-  'zh-TW': string
+  'zh-Hant': string
   en: string
   ja: string
 }

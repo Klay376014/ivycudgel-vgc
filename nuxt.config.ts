@@ -27,11 +27,11 @@ export default defineNuxtConfig({
 
   i18n: {
     locales: [
-      { code: 'zh-TW', name: '繁體中文', file: 'zh-TW.json' },
+      { code: 'zh-Hant', name: '繁體中文', file: 'zh-Hant.json' },
       { code: 'en', name: 'English', file: 'en.json' },
       { code: 'ja', name: '日本語', file: 'ja.json' },
     ],
-    defaultLocale: 'zh-TW',
+    defaultLocale: 'zh-Hant',
     strategy: 'no_prefix',
     detectBrowserLanguage: {
       useCookie: true,
