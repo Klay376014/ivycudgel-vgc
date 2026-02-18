@@ -1,0 +1,542 @@
+{
+    "schemes": [
+        "http",
+        "https"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "Pokemon Database API providing comprehensive Pokemon data including species, forms, abilities, moves, and more.",
+        "title": "Rotom Dex API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api/v1",
+    "paths": {
+        "/pokemon/species/list": {
+            "get": {
+                "description": "Get basic information for all Pokemon species (National Pokedex number and name)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "pokemon-species"
+                ],
+                "summary": "Get all Pokemon species list",
+                "responses": {
+                    "200": {
+                        "description": "Successfully retrieved Pokemon list",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/model.PokemonSpeciesListItem"
+                                    }
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "message": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pokemon/species/{species_id}/evolution-chain": {
+            "get": {
+                "description": "Get the complete evolution chain for a Pokemon species, including pre-evolutions and all possible evolutions with their requirements",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "pokemon-evolution"
+                ],
+                "summary": "Get Pokemon evolution chain by species ID",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Pokemon Species ID (e.g., 25 for Pikachu, 133 for Eevee)",
+                        "name": "species_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully retrieved evolution chain",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "$ref": "#/definitions/model.EvolutionChainResponse"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid species ID",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Species not found",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pokemon/{species_id}/forms": {
+            "get": {
+                "description": "Get all form data for a Pokemon by species ID (equivalent to National Pokedex number), including base stats and types",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "pokemon-forms"
+                ],
+                "summary": "Get all forms by species ID",
+                "parameters": [
+                    {
+                        "maximum": 1025,
+                        "minimum": 1,
+                        "type": "integer",
+                        "example": 1,
+                        "description": "Species ID (National Pokedex number)",
+                        "name": "species_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully retrieved form list",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "$ref": "#/definitions/service.PokemonFormsResponse"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid species ID",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Pokemon not found",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pokemon/{species_id}/forms/{form_name}": {
+            "get": {
+                "description": "Get detailed data for a specific Pokemon form by species ID and form name",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "pokemon-forms"
+                ],
+                "summary": "Get specific form by species ID and form name",
+                "parameters": [
+                    {
+                        "maximum": 1025,
+                        "minimum": 1,
+                        "type": "integer",
+                        "example": 1,
+                        "description": "Species ID (National Pokedex number)",
+                        "name": "species_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "example": "normal",
+                        "description": "Form name",
+                        "name": "form_name",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully retrieved form data",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "$ref": "#/definitions/service.PokemonFormDTO"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid species ID",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Form not found",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                },
+                                "success": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "model.EvolutionChainResponse": {
+            "type": "object",
+            "properties": {
+                "current_forms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.FormBasicInfo"
+                    }
+                },
+                "evolution_chain": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.EvolutionNode"
+                    }
+                }
+            }
+        },
+        "model.EvolutionNode": {
+            "type": "object",
+            "properties": {
+                "evolutions_to": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.EvolutionWithRequirement"
+                    }
+                },
+                "form_id": {
+                    "type": "integer"
+                },
+                "form_name": {
+                    "type": "string"
+                },
+                "species_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.EvolutionRequirementDTO": {
+            "type": "object",
+            "properties": {
+                "min_affection": {
+                    "type": "integer"
+                },
+                "min_happiness": {
+                    "type": "integer"
+                },
+                "min_level": {
+                    "type": "integer"
+                },
+                "required_gender": {
+                    "type": "string"
+                },
+                "required_item_name": {
+                    "type": "string"
+                },
+                "required_location": {
+                    "type": "string"
+                },
+                "required_move_name": {
+                    "type": "string"
+                },
+                "special_condition": {
+                    "type": "string"
+                },
+                "time_of_day": {
+                    "type": "string"
+                },
+                "trade_required": {
+                    "type": "boolean"
+                },
+                "trigger_description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.EvolutionWithRequirement": {
+            "type": "object",
+            "properties": {
+                "requirements": {
+                    "$ref": "#/definitions/model.EvolutionRequirementDTO"
+                },
+                "to_form_id": {
+                    "type": "integer"
+                },
+                "to_form_name": {
+                    "type": "string"
+                },
+                "to_species_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.FormBasicInfo": {
+            "type": "object",
+            "properties": {
+                "form_id": {
+                    "type": "integer"
+                },
+                "form_name": {
+                    "type": "string"
+                },
+                "species_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PokemonSpeciesListItem": {
+            "type": "object",
+            "properties": {
+                "base_name": {
+                    "type": "string"
+                },
+                "national_dex_number": {
+                    "type": "integer"
+                }
+            }
+        },
+        "service.PokemonFormDTO": {
+            "type": "object",
+            "properties": {
+                "ability1": {
+                    "description": "First ability (optional)",
+                    "type": "string"
+                },
+                "ability2": {
+                    "description": "Second ability (optional)",
+                    "type": "string"
+                },
+                "ability_hidden": {
+                    "description": "Hidden ability (optional)",
+                    "type": "string"
+                },
+                "artwork_url": {
+                    "type": "string"
+                },
+                "attack": {
+                    "type": "integer"
+                },
+                "base_experience": {
+                    "type": "integer"
+                },
+                "base_happiness": {
+                    "type": "integer"
+                },
+                "capture_rate": {
+                    "type": "integer"
+                },
+                "defense": {
+                    "type": "integer"
+                },
+                "egg_cycles": {
+                    "type": "integer"
+                },
+                "form_name": {
+                    "type": "string"
+                },
+                "form_type": {
+                    "type": "string"
+                },
+                "gender_f": {
+                    "type": "integer"
+                },
+                "gender_m": {
+                    "type": "integer"
+                },
+                "growth_rate_id": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "number"
+                },
+                "hp": {
+                    "type": "integer"
+                },
+                "is_default": {
+                    "type": "boolean"
+                },
+                "order_index": {
+                    "type": "integer"
+                },
+                "primary_type": {
+                    "description": "Primary type name",
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "secondary_type": {
+                    "description": "Secondary type name",
+                    "type": "string"
+                },
+                "sp_attack": {
+                    "type": "integer"
+                },
+                "sp_defense": {
+                    "type": "integer"
+                },
+                "species_id": {
+                    "type": "integer"
+                },
+                "speed": {
+                    "type": "integer"
+                },
+                "sprite_url": {
+                    "type": "string"
+                },
+                "weight": {
+                    "type": "number"
+                }
+            }
+        },
+        "service.PokemonFormsResponse": {
+            "type": "object",
+            "properties": {
+                "forms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/service.PokemonFormDTO"
+                    }
+                },
+                "species_id": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        }
+    }
+}

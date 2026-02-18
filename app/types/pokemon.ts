@@ -37,9 +37,18 @@ export interface LocalizedName {
 }
 
 export const POKEMON_TYPES = [
-  'normal', 'fire', 'water', 'electric', 'grass', 'ice',
-  'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
-  'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
+  'Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice',
+  'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug',
+  'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy',
 ] as const
 
 export type PokemonType = typeof POKEMON_TYPES[number]
+
+export const NATURES = [
+  'Adamant', 'Bashful', 'Bold', 'Brave', 'Calm', 'Careful',
+  'Docile', 'Gentle', 'Hardy', 'Hasty', 'Impish', 'Jolly',
+  'Lax', 'Lonely', 'Mild', 'Modest', 'Naive', 'Naughty',
+  'Quiet', 'Quirky', 'Rash', 'Relaxed', 'Sassy', 'Serious', 'Timid',
+] as const
+
+export type Nature = typeof NATURES[number]
