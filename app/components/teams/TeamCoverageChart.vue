@@ -42,14 +42,14 @@ function getDefenseMultiplier(attackType: string, defType1: string, defType2: st
 }
 
 const activeSlots = computed(() => props.slots.filter(s => s.name && s.primaryType))
-
+console.log(props.slots)
 const coverage = computed(() => {
   return POKEMON_TYPES.map((atkType) => {
     let weak = 0
     let resist = 0
     let immune = 0
     for (const slot of activeSlots.value) {
-      const mult = getDefenseMultiplier(atkType, slot.primaryType, slot.secondaryType)
+      const mult = getDefenseMultiplier(atkType.toLowerCase(), slot.primaryType, slot.secondaryType)
       if (mult === 0) immune++
       else if (mult >= 2) weak++
       else if (mult <= 0.5) resist++
@@ -60,38 +60,40 @@ const coverage = computed(() => {
 </script>
 
 <template>
-  <div v-if="activeSlots.length >= 2" class="space-y-2">
-    <div
-      v-for="row in coverage"
-      :key="row.type"
-      class="flex items-center gap-2"
-    >
-      <PokemonTypeBadge :type="row.type" class="w-20 justify-center" />
-      <div class="flex flex-1 gap-1">
-        <span
-          v-for="_ in row.weak"
-          :key="`w${_}`"
-          class="size-4 rounded-sm bg-red-500"
-          :title="`Weak ×${row.weak}`"
-        />
-        <span
-          v-for="_ in row.resist"
-          :key="`r${_}`"
-          class="size-4 rounded-sm bg-green-500"
-          :title="`Resist ×${row.resist}`"
-        />
-        <span
-          v-for="_ in row.immune"
-          :key="`i${_}`"
-          class="size-4 rounded-sm bg-gray-400"
-          :title="`Immune ×${row.immune}`"
-        />
+  <div v-if="activeSlots.length >= 2">
+    <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        v-for="row in coverage"
+        :key="row.type"
+        class="flex items-center gap-2"
+      >
+        <PokemonTypeBadge :type="row.type" class="w-20 justify-center" />
+        <div class="flex flex-1 gap-1">
+          <span
+            v-for="_ in row.weak"
+            :key="`w${_}`"
+            class="size-4 rounded-sm bg-red-500"
+            :title="`Weak ×${row.weak}`"
+          />
+          <span
+            v-for="_ in row.resist"
+            :key="`r${_}`"
+            class="size-4 rounded-sm bg-green-500"
+            :title="`Resist ×${row.resist}`"
+          />
+          <span
+            v-for="_ in row.immune"
+            :key="`i${_}`"
+            class="size-4 rounded-sm bg-gray-400"
+            :title="`Immune ×${row.immune}`"
+          />
+        </div>
+        <span class="w-8 text-right text-xs tabular-nums text-muted-foreground">
+          {{ row.weak > 0 ? `-${row.weak}` : '' }}
+        </span>
       </div>
-      <span class="w-8 text-right text-xs tabular-nums text-muted-foreground">
-        {{ row.weak > 0 ? `-${row.weak}` : '' }}
-      </span>
     </div>
-    <div class="flex items-center gap-3 pt-2 text-xs text-muted-foreground">
+    <div class="flex items-center gap-3 pt-4 text-xs text-muted-foreground">
       <span class="flex items-center gap-1"><span class="inline-block size-3 rounded-sm bg-red-500" /> Weak</span>
       <span class="flex items-center gap-1"><span class="inline-block size-3 rounded-sm bg-green-500" /> Resist</span>
       <span class="flex items-center gap-1"><span class="inline-block size-3 rounded-sm bg-gray-400" /> Immune</span>

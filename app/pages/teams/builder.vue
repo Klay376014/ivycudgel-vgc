@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TeamSlotData } from '~/stores/teamBuilder'
 import { NATURES, POKEMON_TYPES } from '~/types/pokemon'
-import { Save, Trash2 } from 'lucide-vue-next'
+import { RotateCcw, Save, Trash2 } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -86,6 +86,10 @@ const activeSlot = computed(() => {
         {{ t('nav.builder') }}
       </h1>
       <div class="flex gap-2">
+        <Button variant="outline" size="sm" @click="store.clearAll(); editingSlot = null">
+          <RotateCcw class="mr-1 size-4" />
+          Clear All
+        </Button>
         <Button variant="outline" size="sm" @click="showExport = !showExport">
           {{ t('teams.export') }} / {{ t('teams.import') }}
         </Button>
