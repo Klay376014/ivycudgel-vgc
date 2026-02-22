@@ -8,15 +8,13 @@ interface FormsResponse {
   success: boolean
 }
 
-export default defineEventHandler(async (event): Promise<PokemonForm> => {
+export default defineEventHandler(async (event): Promise<PokemonForm[]> => {
   const id = getRouterParam(event, 'id')
   const config = useRuntimeConfig()
 
   const res = await $fetch<FormsResponse>(`${config.apiBaseUrl}/api/v1/pokemon/${id}/forms`)
-
-  const form = res.data.forms.find(f => f.is_default) ?? res.data.forms[0]
-  if (!form) {
+  if (!res.data.forms) {
     throw createError({ statusCode: 404, statusMessage: `Pokemon ${id} not found` })
   }
-  return form
+  return res.data.forms.toSorted((a, b) => Number(b.is_default) - Number(a.is_default))
 })

@@ -6,7 +6,7 @@ export function usePokemonList() {
 }
 
 export function usePokemonDetail(id: Ref<number> | number) {
-  return useApi<PokemonForm>(() => `/api/pokemon/${toValue(id)}`)
+  return useApi<PokemonForm[]>(() => `/api/pokemon/${toValue(id)}`)
 }
 
 export function usePokemonUsage(id: Ref<number> | number, season: Ref<string> | string) {
