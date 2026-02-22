@@ -28,6 +28,7 @@ export interface PokemonForm {
   region: string
   sprite_url: string
   artwork_url: string
+  names: LocalizedName
 }
 
 export interface LocalizedName {

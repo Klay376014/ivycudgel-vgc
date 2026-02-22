@@ -17,27 +17,13 @@ function getLocalName(name: LocalizedName): string {
   return name[locale.value as keyof LocalizedName] ?? name.en ?? ''
 }
 
-const statEntries = computed(() => {
-  if (!pokemon.value) return []
-  return [
-    { key: 'hp', label: t('pokemon.hp'), value: pokemon.value.hp },
-    { key: 'attack', label: t('pokemon.attack'), value: pokemon.value.attack },
-    { key: 'defense', label: t('pokemon.defense'), value: pokemon.value.defense },
-    { key: 'spAttack', label: t('pokemon.spAttack'), value: pokemon.value.sp_attack },
-    { key: 'spDefense', label: t('pokemon.spDefense'), value: pokemon.value.sp_defense },
-    { key: 'speed', label: t('pokemon.speed'), value: pokemon.value.speed },
-  ]
-})
-
-const statTotal = computed(() => statEntries.value.reduce((sum, s) => sum + s.value, 0))
-
 const abilities = computed(() => {
   if (!pokemon.value) return []
-  return [
-    pokemon.value.ability1,
-    pokemon.value.ability2,
-    pokemon.value.ability_hidden,
-  ].filter(Boolean)
+  const list: { name: string, hidden: boolean }[] = []
+  if (pokemon.value.ability1) list.push({ name: pokemon.value.ability1, hidden: false })
+  if (pokemon.value.ability2) list.push({ name: pokemon.value.ability2, hidden: false })
+  if (pokemon.value.ability_hidden) list.push({ name: pokemon.value.ability_hidden, hidden: true })
+  return list
 })
 
 // Mock teams data for the teams tab
@@ -70,7 +56,7 @@ const mockTeams = computed(() => {
 
     <template v-else>
       <!-- Top section: artwork + info + radar -->
-      <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+      <div class="flex flex-col flex-wrap items-center gap-6 sm:flex-row sm:items-start">
         <!-- Artwork -->
         <div class="shrink-0">
           <img
@@ -101,6 +87,16 @@ const mockTeams = computed(() => {
           <p v-if="usage" class="text-sm text-muted-foreground">
             {{ t('pokemon.usageRate') }}: <span class="font-medium tabular-nums">{{ usage.usage_rate }}%</span>
           </p>
+          <div v-if="abilities.length" class="flex flex-wrap gap-1.5">
+            <Badge
+              v-for="ability in abilities"
+              :key="ability.name"
+              :variant="ability.hidden ? 'default' : 'secondary'"
+            >
+              {{ ability.name }}
+              <span v-if="ability.hidden" class="ml-1 text-[10px] opacity-60">(HA)</span>
+            </Badge>
+          </div>
         </div>
 
         <!-- Radar chart -->
@@ -121,9 +117,6 @@ const mockTeams = computed(() => {
         <TabsList>
           <TabsTrigger value="vgc">
             VGC
-          </TabsTrigger>
-          <TabsTrigger value="base">
-            {{ t('pokemon.baseStats') }}
           </TabsTrigger>
           <TabsTrigger value="teams">
             {{ t('teams.popular') }}
@@ -195,47 +188,6 @@ const mockTeams = computed(() => {
           </div>
         </TabsContent>
 
-        <!-- Base Stats Tab -->
-        <TabsContent value="base" class="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>{{ t('pokemon.baseStats') }}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div class="space-y-3">
-                <div v-for="stat in statEntries" :key="stat.key" class="flex items-center gap-3">
-                  <span class="w-16 shrink-0 text-sm text-muted-foreground">{{ stat.label }}</span>
-                  <span class="w-10 shrink-0 text-right text-sm font-medium tabular-nums">{{ stat.value }}</span>
-                  <div class="relative h-4 flex-1 overflow-hidden rounded-full bg-muted">
-                    <div
-                      class="h-full rounded-full transition-all"
-                      :class="stat.value >= 100 ? 'bg-green-500' : stat.value >= 60 ? 'bg-primary' : 'bg-orange-400'"
-                      :style="{ width: `${(stat.value / 255) * 100}%` }"
-                    />
-                  </div>
-                </div>
-                <Separator />
-                <div class="flex items-center gap-3">
-                  <span class="w-16 shrink-0 text-sm font-medium">Total</span>
-                  <span class="w-10 shrink-0 text-right text-sm font-bold tabular-nums">{{ statTotal }}</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>{{ t('pokemon.ability') }}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div class="flex flex-wrap gap-2">
-                <Badge v-for="ability in abilities" :key="ability" variant="secondary">
-                  {{ ability }}
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         <!-- Teams Tab -->
         <TabsContent value="teams">
