@@ -26,5 +26,5 @@ logs
 #docs
 .claude
 docs
-openspec
 .mcp.json
+.spectra
