@@ -16,5 +16,5 @@ export default defineEventHandler(async (event): Promise<PokemonForm[]> => {
   if (!res.data.forms) {
     throw createError({ statusCode: 404, statusMessage: `Pokemon ${id} not found` })
   }
-  return res.data.forms.toSorted((a, b) => Number(b.is_default) - Number(a.is_default))
+  return res.data.forms.toSorted((a, b) => Number(b.is_default) - Number(a.is_default) || a.order_index - b.order_index)
 })
