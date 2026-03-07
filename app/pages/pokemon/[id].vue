@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { LocalizedName } from '~/types/pokemon'
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -11,7 +11,6 @@ const season = useState('season', () => 'reg-h')
 const pokemonId = computed(() => Number(route.params.id))
 
 const { data: forms } = usePokemonDetail(pokemonId)
-console.log(forms)
 const { data: usage } = usePokemonUsage(pokemonId, season)
 
 const selectedFormIndex = ref(0)
@@ -63,11 +62,21 @@ const mockTeams = computed(() => {
 
 <template>
   <div class="space-y-6">
-    <!-- Back button -->
-    <Button variant="ghost" size="sm" @click="navigateTo('/pokemon')">
-      <ArrowLeft class="mr-1 size-4" />
-      {{ t('nav.usage') }}
-    </Button>
+    <!-- Navigation -->
+    <div class="flex items-center gap-2">
+      <Button variant="ghost" size="sm" @click="navigateTo('/pokemon')">
+        <ArrowLeft class="mr-1 size-4" />
+        {{ t('nav.usage') }}
+      </Button>
+      <div class="ml-auto flex items-center gap-1">
+        <Button variant="outline" size="icon" :disabled="pokemonId <= 1" @click="navigateTo(`/pokemon/${pokemonId - 1}`)">
+          <ChevronLeft class="size-4" />
+        </Button>
+        <Button variant="outline" size="icon" :disabled="pokemonId >= 1025" @click="navigateTo(`/pokemon/${pokemonId + 1}`)">
+          <ChevronRight class="size-4" />
+        </Button>
+      </div>
+    </div>
 
     <!-- Loading state -->
     <div v-if="!currentForm" class="py-12 text-center text-muted-foreground">
