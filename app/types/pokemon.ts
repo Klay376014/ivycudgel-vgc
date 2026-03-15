@@ -53,3 +53,22 @@ export const NATURES = [
 ] as const
 
 export type Nature = typeof NATURES[number]
+
+export interface TypeEffectiveness {
+  defending_type: PokemonType
+  attacking_type: PokemonType
+  multiplier: number
+}
+
+export interface PokemonTypeMatchup {
+  type: PokemonType
+  multiplier: number
+  effectiveness: 'immune' | 'quarter' | 'half' | 'neutral' | 'double' | 'quadruple'
+}
+
+export interface PokemonDefensiveProfile {
+  weaknesses: PokemonTypeMatchup[]
+  resistances: PokemonTypeMatchup[]
+  immunities: PokemonTypeMatchup[]
+  neutrals: PokemonTypeMatchup[]
+}
